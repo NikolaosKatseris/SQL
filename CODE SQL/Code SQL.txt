@@ -1,0 +1,1089 @@
+DROP database IF EXISTS staffevaluation;
+create database staffevaluation;
+show databases;
+use staffevaluation;
+
+
+
+CREATE TABLE company(
+AFM char(9),
+DOY varchar(15),
+name varchar(35),
+phone bigint(16),
+street varchar(15),
+num tinyint(4),
+city varchar(15),
+country varchar(15),
+PRIMARY KEY(AFM)
+);
+
+
+insert into company (AFM, DOY, name, phone, street, num, city, country) values 
+('023453344', 'C Patras', 'EXPENDITURE Ltd', 2610256321, 'Maizonos', 123, 'Patra', 'Greece'), 
+('023451232', 'A Patras', 'Typology Ltd', 2610231452, 'Korinthou', 56, 'Patra', 'Greece'),
+('123432211', 'A Geraka', 'SoftSol A.E.', 2103452133, 'Ahepa', 44, 'Athina', 'Greece'), 
+('561234561', 'GS 35321 L', 'InCodeWeTrust', 1242345612, 'Oxford', 12, 'London', 'United Kingdom'), 
+('23122345', 'SF 1234 BG', 'SocialSc', 3200123451, 'General Sklevi', 35, 'Sofia', 'Bulgaria');
+
+CREATE TABLE antikeim(
+title varchar(36),
+descr tinytext,
+belongs_to varchar(36),
+PRIMARY KEY(title),
+CONSTRAINT ANTIKEIMENO  FOREIGN KEY (belongs_to) REFERENCES antikeim(title) ON DELETE CASCADE ON UPDATE CASCADE
+);
+insert into antikeim (title, descr, belongs_to) values 
+('Computer Science', 'Root element, no more general antikeim',NULL),
+('Databases', 'Level one element, child of Computer Science', 'Computer Science'),
+('AI', 'Level one element, child of Computer Science', 'Computer Science'),
+('Algorithms', 'Level one element, child of Computer Science', 'Computer Science'),
+('Networking', 'Level one element, child of Computer Science', 'Computer Science'),
+('Graphics', 'Level one element, child of Computer Science', 'Computer Science'),
+('2D', 'Level two element, child of Graphics', 'Graphics'),
+('3D', 'Level two element, child of Graphics', 'Graphics'),
+('Animation', 'Level two element, child of Graphics', 'Graphics'),
+('Programming', 'Level one element, child of Computer Science', 'Computer Science'),
+('Web Programming', 'Level two element, child of Programming', 'Programming'),
+('Mobile Apps', 'Level two element, child of Programming', 'Programming'),
+('Relational DBs', 'Level two element, child of Databases', 'Databases'),
+('Object-Oriented DBs', 'Level two element, child of Databases', 'Databases'),
+('NoSQL DBs', 'Level two element, child of Databases', 'Databases'),
+('Robotics', 'Level two element, child of AI', 'AI'),
+('NLP', 'Level two element, child of AI', 'AI'),
+('Information Retieval', 'Level three element, child of NLP', 'NLP'),
+('Language analysis', ' Level three element, child of NLP', 'NLP'),
+('Data structures', 'Level two element, child of Algorithms', 'Algorithms'),
+('Complexity and Efficiency', 'Level two element, child of Algorithms', 'Algorithms'),
+('Network setup and maintainance', 'Level two element, child of Networking', 'Networking'),
+('Device connectivity', 'Level two element, child of Networking', 'Networking');
+
+CREATE TABLE user(
+username varchar(12)  NOT NULL,
+password varchar(10) ,
+name     varchar(25) NOT NULL,
+surname  varchar(35) NOT NULL,
+reg_date datetime,
+email    varchar(30),
+PRIMARY KEY(username)
+);
+/* add admin */
+insert into user (username, password, name, surname, reg_date, email) values 
+('adaham', 'GjmFtV7rb', 'Angelo', 'Hamel', '2017-08-10 20:52:49', 'ahamel0@google.nl');
+/* add managers */
+insert into user (username, password, name, surname, reg_date, email) values 
+('Kamperis', 'QM4FObJPA', 'Nikolaos', 'Katseris', '2017-01-01 00:00:01', 'up1070921@upnet.gr'),
+('Petgedekakis', '123456789', 'Petros', 'Gedekakis', '2017-01-01 00:00:02', 'up1067443@upnet.gr'), 
+('npeake0', 'CbCc8sRvn', 'Nerty', 'Peake', '2019-02-22 20:29:48', 'npeake0@qq.com'),
+('hmcgilvray1', 'SVJwHE', 'Hedda', 'McGilvray', '2018-11-23 01:46:55', 'hmcgilvray1@cpanel.net'),
+('mswaton2', 'Gtm233v', 'Maryellen', 'Swaton', '2017-03-17 21:35:44', 'mswaton2@cisco.com');
+
+/* add evaluators */
+insert into user  (username, password, name, surname, reg_date, email) values 
+('msmith', 'we3wd', 'Mike', 'Smith', '2017-06-23 13:12:34', 'smithm@unigram.com'),
+('varcon82', 'gotop@s$', 'Nick', 'Varcon', '2018-12-03 18:12:39', 'varcni@incode.com'),
+('bettyg', 'jUn38@', 'Betty', 'Georgiou', '2017-04-12 12:23:10', 'georb@softsol.gr'),
+('papad', 'pdfr45t', 'Kostas', 'Papadatos', '2018-11-17 23:10:08', 'georb@softsol.gr'),
+('n_tri', 'grt12wX', 'Nikol', 'Triantou', '2018-03-08 20:10:20', 'triantou@typology.gr'),
+('Giankost', 'jUn38@', 'Giannis', 'Kostoglou', '2018-02-23 11:08:15', 'kostog@typology.gr'),
+('pavkie', 'julie79', 'Pavel', 'Skiev', '2017-03-25 11:23:45', 'pskiev@social-sc.bg');
+
+/* add employees */
+insert into user  (username, password, name, surname, reg_date, email) values 
+('cleogeo', 'upL34r', 'Cleomenis', 'Georgiadis', '2018-02-13 12:23:34', 'cleom17@gmail.com'),
+('zazahir23', 'zoolhger', 'Ahmet', 'Mobasher-Hirs', '2017-05-11 14:08:23', 'ahmetTech@yahoo.com'),
+('lionarF', 'erg2378', 'Freddy', 'Lionar', '2018-10-07 20:09:10', 'Lionarfre@ezra.co.uk'),
+('liagourma', 'sionpass', 'Maria', 'Liagkoumi', '2018-05-22 17:03:01', 'mliagkr@gmail.com'),
+('mnikol', 'm@n0lis', 'Manolis', 'Nikopoloulos', '2017-11-08 21:07:12', 'nikolp@gmail.com'),
+('abrown', 'w1lcoxon', 'Andrew', 'McBrown', '2018-01-27 16:02:56', 'andrewbr@yahoo.com');
+
+
+create table manager(
+username varchar(12) NOT NULL, 
+exp_years tinyint(4),
+firm char(9),
+PRIMARY KEY (username),
+CONSTRAINT MAN_USER
+FOREIGN KEY (username) REFERENCES user(username)
+ON DELETE CASCADE ON UPDATE CASCADE,
+CONSTRAINT MAN_COMPANY 
+FOREIGN KEY (firm) REFERENCES company(AFM)
+ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+insert into manager (username,exp_years,firm) values 
+('Kamperis',  8, '023453344'),
+('Petgedekakis',7, '023451232'),
+('npeake0',11,'123432211'),
+('hmcgilvray1',6,'561234561'),
+('mswaton2',9,'23122345');
+
+
+CREATE TABLE evaluator(
+username varchar(12), 
+exp_years tinyint(4),
+firm char(9),
+primary key(username),
+CONSTRAINT EV_USER 
+FOREIGN KEY (username) REFERENCES user(username)
+ON DELETE CASCADE ON UPDATE CASCADE,
+CONSTRAINT EV_COMPANY
+FOREIGN KEY (firm) REFERENCES company(AFM)
+ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+insert into evaluator (username,exp_years,firm) values  
+('msmith', 4, '023451232'),
+('varcon82', 2 , '561234561'),
+('bettyg', 6, '123432211'),
+('papad', 5, '123432211'),
+('n_tri', 8, '023451232'),
+('Giankost', 8, '023451232'),
+('pavkie', 10, '23122345');
+
+CREATE TABLE employee(
+username varchar(12) NOT NULL ,
+bio text ,
+sistatikes varchar(35),
+certificates varchar(35),
+awards varchar(35),
+exp_years tinyint(4),
+firm char(9),
+PRIMARY KEY(username),
+CONSTRAINT EMPL_USER 
+FOREIGN KEY (username) REFERENCES user(username)
+ON DELETE CASCADE ON UPDATE CASCADE,
+CONSTRAINT EMPL_COMPANY
+FOREIGN KEY (firm) REFERENCES company(AFM)
+ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+insert into employee(username, bio, sistatikes, certificates,awards,exp_years,firm) values
+('cleogeo', 'Cleomenis is a secodary education graduate who has long work experience in web programming technologies (has worked for than 25 years in the field).
+ He has been also certified as a CISCO security expert (CCIE Security) and an IT project manager (PMI Project Management Professional and Project Management Professional).'
+ , 'RecLetters.pdf', 'certifALL.pdf','The Employee of the Month',7,'023453344'),
+('zazahir23', 'Mr Mobasher is a highly skilled web programmer who also has experience in 2d and 3d graphics generation as well as animation rendering.
+ Moreover he has long experience with design, development and administration of large scale DBs, mostly relational.', 'Mobasher_rec.pdf', 'Mobasher-certif.pdf','Most Improved Performer',3,'023451232'),
+('lionarF', 'Freddy is an experienced web programmer but has also worked on mobile apps development the last 5 years. He is a freelancer and can work from a distance. 
+He can also manage 2d graphics and has long experience with DB scripting (My SQL, MariaDB, MS SQL Server and Oracle.', 'LionFr_letters.pdf', 'LionFR_cert.pdf','The Star Employee',5,'123432211'),
+('liagourma', 'Mrs Liagkoumi has a long experience in NLP and more specifically Information Retrieval and has also long research background on both areas. In addition
+ she has worked on large coprus datasets and data visualization algorithms.', 'lettersLiagk.pdf', 'trainingLiagk.pdf','Achiever of the Month',5,'561234561'),
+('mnikol', 'Mr Nikolopoulos holds a Computer Science diploma and an MSc and has long work experience in AI applications as well as Robotics. He has also managed large 
+R&D projects in these domains and has teaching and research experience as well. Please refer to his referral letters for more details.','referralLetNikol.pdf','degreesAndCertNikol.pdf','The Employee of the Month',8,'23122345'),
+('abrown', 'Andrew has a strong theoretical background in Algorithms and Data Stuctures and has worked for more than a decade in a software house that specializes in high performance
+ data management. He is well skilled in high complexity schemes and heavy load memory management.', 'lettersscannedMcBr.pdf', 'degrees-cert.pdf','Most Improved Performer',9,'023451232');
+
+CREATE TABLE languages(
+employee varchar(12),
+lang SET ('EN','FR','SP','GR'),
+PRIMARY KEY(employee,lang),
+CONSTRAINT LAN_EMPL 
+FOREIGN KEY (employee) REFERENCES employee(username)
+ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+insert into languages (employee, lang) values 
+('cleogeo', 'EN,SP,GR'),
+('zazahir23', 'GR,EN'),
+('lionarF', 'EN,FR'),
+('liagourma', 'GR,EN'),
+('mnikol', 'GR,FR'),
+('abrown', 'EN,FR,SP');
+
+CREATE TABLE project(
+empl varchar(12) ,
+num tinyint(4), 
+descr text,
+url varchar(60),
+PRIMARY KEY(empl,num),
+CONSTRAINT PRO_EMPL 
+FOREIGN KEY (empl) REFERENCES employee(username)
+ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+insert into project (empl, num, descr, url) values 
+('abrown', 1, 'Minimal examples of data structures and algorithms in Python', 'https://github.com/a_brown/algorithms'),
+('abrown', 2, 'Interactive Online Platform that Visualizes Algorithms from Code', 'https://github.com/a_brown/algorithm-visualizer'),
+('abrown', 3, 'Repository which contains links and resources on different topics of Computer Science', 'https://github.com/a_brown/AlgoWiki'),
+('mnikol', 1, 'Essential Cheat Sheets for deep learning and machine learning researchers', 'https://github.com/nikolo0p/cheatsheets-ai'),
+('mnikol', 2, 'Python sample codes for robotics algorithms.', 'https://github.com/nikolo0p/PythonRobotics'),
+('zazahir23',1,'Go Graphics - 2D rendering in Go with a simple API.','https://github.com/mob@s/gg'),
+('zazahir23',2,'Draco is a library for compressing and decompressing 3D geometric meshes and point clouds. It is intended to improve the storage and transmission of 3D graphics.','https://github.com/mob@s/draco'),
+('zazahir23',3,'Data Discovery and Lineage for Big Data Ecosystem.','https://github.com/linkedin/WhereHows'),
+('lionarF', 1, 'HTML5 Mobile App UI templates created using Intel App Framework.', 'https://github.com/lionarGF/appframework-templates'),
+('lionarF', 2, 'Mobile Version of Travel sample App using Couchbase Lite 2.0.', 'https://github.com/lionarFG/mobile-travel-sample'),
+('lionarF', 3, 'Appium Demo App with clearly defined Page Object Pattern for React Native Mobile App. Test Language - Javascript.','https://github.com/lionarFG/Appium-Page-Object-Model-Demo'),
+('liagourma', 1, 'WebGL2 powered geospatial visualization layers. offers an extensive catalog of pre-packaged visualization "layers", including ScatterplotLayer, ArcLayer, TextLayer, GeoJsonLayer, etc.
+ The input to a layer is usually an array of JSON objects. Each layer offers highly-flexible API to customize how the data should be rendered.', 'https://github.com/liagk0R/deck.gl'),
+('liagourma', 2, 'Messy datasets? Missing values? missingno provides a small toolset of flexible and easy-to-use missing data visualizations and utilities that allows a quick visual summary of the 
+completeness (or lack thereof) of the dataset.','https://github.com/liagk0R/missingno'),
+('liagourma', 3,'Repository to track the progress in Natural Language Processing (NLP), including the datasets and the current state-of-the-art for the most common NLP tasks','https://github.com/liagk0R/NLP-progress'),
+('liagourma', 4,'Supporting Rapid Prototyping with a Toolkit (incl. Datasets and Neural Network Layers)', 'https://github.com/liagk0R/PyTorch-NLP');
+
+
+
+CREATE TABLE degree(
+titlos  varchar(50), 
+idryma varchar(50)  ,
+bathmida enum ('LYKEIO','UNIV','MASTER','PHD'),  
+PRIMARY KEY (titlos,idryma)
+);
+
+insert into degree (titlos, idryma, bathmida) values 
+('Lysium certificate', '2nd Lysium of Aigaleo', 'LYKEIO'),
+('Computer and Infromatics Eng.', ' Patras University', 'UNIV'),
+('Electrical and Computer Eng.', 'Metsovio Polytexneio', 'UNIV'),
+('Computer Science Dipl.', 'Lancster University', 'UNIV'),
+('Computer Vision and Modelling', 'Princeton University', 'MASTER'),
+('Artificial Intelligence', ' Cambrigde University', 'MASTER'),
+('Big Data and Analytics', ' Imperial College London', 'MASTER'),
+('Advanced Rendering Techniques', 'Delft University of Technology', 'MASTER'),
+('Computer Science and Engineering', 'Delft University of Technology', 'UNIV'),
+('Data Science Bachelor','Eindhoven University of Technology', 'UNIV'),
+('PDEng Data Science', 'Eindhoven University of Technology', 'PHD'),
+('NLP related high efficiency algorithms', 'Patras University', 'PHD'),
+('Big Data Structures and Algorithms', 'Technical University of Denmark', 'MASTER');
+
+
+CREATE TABLE has_degree(
+  degr_title varchar(50) NOT NULL,
+  degr_idryma varchar(40) NOT NULL,
+  empl_username varchar(12) NOT NULL,
+  etos year(4),
+  grade float(3,1),
+  PRIMARY KEY (degr_title ,degr_idryma,empl_username),
+  CONSTRAINT HAS_DEGR 
+  FOREIGN KEY (degr_title, degr_idryma) REFERENCES degree(titlos, idryma) 
+  ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT HAS_EMPL 
+  FOREIGN KEY (empl_username) REFERENCES employee(username) 
+  ON DELETE CASCADE ON UPDATE CASCADE
+  );
+  
+insert into has_degree (empl_username, degr_title, degr_idryma, etos, grade) values 
+('cleogeo','Lysium certificate', '2nd Lysium of Aigaleo', 1999, 19.2),
+('zazahir23', 'Computer Science and Engineering', 'Delft University of Technology',2000, 8.2),
+('zazahir23', 'PDEng Data Science', 'Eindhoven University of Technology',2006, 9),
+('lionarF', 'Electrical and Computer Eng.', 'Metsovio Polytexneio', 1998, 7.6),
+('lionarF', 'Computer Vision and Modelling', 'Princeton University', 2001, 8.5),
+('liagourma', 'Computer and Infromatics Eng.', ' Patras University', 2003, 8.6),
+('liagourma', 'Artificial Intelligence', ' Cambrigde University', 2008, 8),
+('liagourma', 'NLP related high efficiency algorithms', 'Patras University', 2013, 9),
+('mnikol', 'Computer Science Dipl.', 'Lancster University', 2001, 8.4),
+('mnikol', 'Computer Vision and Modelling', 'Princeton University', 2006, 7.4),
+('abrown','Data Science Bachelor','Eindhoven University of Technology',2004, 9.2),
+('abrown','Big Data and Analytics', ' Imperial College London', 2006, 8),
+('abrown','Big Data Structures and Algorithms', 'Technical University of Denmark', 2008, 8.2);
+
+
+CREATE TABLE job(
+id int(4) NOT NULL AUTO_INCREMENT ,
+start_date date NOT NULL,
+salary float(6,1),
+position varchar (40),
+edra varchar(45),
+evaluator varchar(12) NOT NULL,
+announce_date DATETIME,
+submission_date DATE NOT NULL,
+PRIMARY KEY(id),
+CONSTRAINT JOB_EVAL 
+FOREIGN KEY (evaluator) REFERENCES evaluator(username) 
+ON DELETE CASCADE ON UPDATE CASCADE
+);
+insert into job (id,start_date, salary, position, edra, evaluator, announce_date, submission_date) values 
+(1,'2019-01-01', 1800, 'data analyst', 'Patra, Greece', 'n_tri', '2018-07-13', '2018-12-20'),
+(2,'2019-02-01', 1450, 'web programmer', 'Patra, Greece', 'n_tri', '2018-07-13', '2019-01-10'),
+(3,'2019-02-01', 2100, 'mobile app developer', 'Patra, Greece', 'n_tri', '2018-10-24', '2018-01-12'),
+(4,'2018-12-25', 2700, 'NLP expert', 'Peiraias, Greece', 'msmith', '2018-10-10', '2018-11-10'),
+(5,'2019-03-01', 2100, 'Graphics designer', 'Peiraias, Greece', 'msmith', '2018-10-10', '2019-02-01'),
+(6,'201-03-01', 2300, 'Visualization expert', 'Peiraias, Greece','Giankost', '2018-10-20', '2019-01-10'),
+(7,'2019-05-01', 1850, 'web and mobile app programmer', 'Athina, Greece','papad', '2018-11-20', '2019-04-12'),
+(8,'2019-05-01', 1600, 'graphics expert', 'Athina, Greece','bettyg', '2018-11-20', '2019-04-12'),
+(9,'2019-05-01', 1850, 'DB expert', 'Athina, Greece','papad', '2018-11-20', '2019-04-12'),
+(10,'2019-04-01', 2100, 'AI expert', 'Sofia, Bulgaria', 'pavkie', '2018-11-21', '2019-03-10'),
+(11,'2019-02-01', 2600, 'Algorithmic efficiency expert', 'Sofia, Bulgaria', 'pavkie', '2018-11-01', '2019-01-16'),
+(12,'2019-03-01', 2800, 'web and media programmer', 'Oxford, London', 'varcon82', '2018-11-01', '2019-01-03');
+
+
+CREATE TABLE needs(
+job_id int(4) ,
+antikeim_title varchar(36),
+PRIMARY KEY(job_id,antikeim_title),
+CONSTRAINT NEED_JOB 
+FOREIGN KEY (job_id) REFERENCES job(id) 
+ON DELETE CASCADE ON UPDATE CASCADE,
+CONSTRAINT NEED_ANTIK 
+FOREIGN KEY (antikeim_title) REFERENCES antikeim(title) 
+ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+insert into needs (job_id, antikeim_title) values 
+(1, 'Databases'),
+(1,'Algorithms'),
+(2,'Programming'),
+(2,'Web Programming'),
+(3, 'Mobile Apps'),
+(3, 'Animation'),
+(4, 'AI'),
+(4, 'NLP'),
+(5, 'Graphics'),
+(6, 'Graphics'),
+(6, 'Algorithms'),
+(6, 'Programming'),
+(7, 'Web Programming'),
+(7, 'Mobile Apps'),
+(8, '2D'),
+(8, '3D'),
+(9, 'Databases'),
+(9, 'NoSQL DBs'),
+(10, 'AI'),
+(11, 'Complexity and Efficiency'),
+(11, 'Algorithms'),
+(12, 'Web Programming'),
+(12, 'Mobile Apps'),
+(12, 'Animation');
+
+
+
+CREATE TABLE requestevaluation(
+empl_username varchar(12) ,
+job_id int(4) NOT NULL,
+PRIMARY KEY(empl_username,job_id),
+CONSTRAINT REQ_EMPL 
+FOREIGN KEY (empl_username) REFERENCES employee(username) 
+ON DELETE CASCADE ON UPDATE CASCADE,
+CONSTRAINT REQ_JOB 
+FOREIGN KEY (job_id) REFERENCES job(id) 
+ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+insert into requestevaluation (empl_username, job_id) values 
+('cleogeo',2),
+('cleogeo',11),
+('cleogeo',1),
+('zazahir23',3),
+('zazahir23',8),
+('zazahir23',12),
+('lionarF',3),
+('liagourma',8),
+('liagourma',5),
+('liagourma',7),
+('mnikol',4), 
+('mnikol',8),
+('abrown',1),
+('abrown',9);
+
+
+
+CREATE TABLE evaluation (
+evaluation_id int(4) NOT NULL AUTO_INCREMENT ,
+evaluation_job int(4) NOT NULL,
+empl_username varchar(12) NOT NULL ,
+manager_username varchar(12) NOT NULL, 
+manager_report varchar(255) NOT NULL,
+PRIMARY KEY (evaluation_id,evaluation_job,empl_username,manager_username),
+CONSTRAINT E_JOB 
+FOREIGN KEY (evaluation_job) REFERENCES job(id) 
+ON DELETE CASCADE ON UPDATE CASCADE,
+CONSTRAINT E_EMPL
+FOREIGN KEY (empl_username) REFERENCES employee(username) 
+ON DELETE CASCADE ON UPDATE CASCADE,
+CONSTRAINT E_MAN
+FOREIGN KEY (manager_username) REFERENCES manager(username) 
+ON DELETE CASCADE ON UPDATE CASCADE
+  );
+
+insert into evaluation (evaluation_id,evaluation_job,empl_username,manager_username,manager_report)  values  
+(1,2,'cleogeo','kamperis','good'),
+(2,11,'cleogeo','kamperis',' very good '),
+(3,1,'cleogeo','kamperis',' very good '),
+(4,8, 'zazahir23','Petgedekakis','nice'),
+(5,3,'zazahir23','Petgedekakis','very nice'),
+(6,3,'lionarF','npeake0','he is very hardworking '),
+(7,5,'liagourma','hmcgilvray1','he is very hardworking '),
+(8,8,'liagourma','hmcgilvray1','he is very hardworking '),
+(9,4,'mnikol','mswaton2','very good'),
+(10,8,'mnikol','mswaton2','good'),
+(11,1,'abrown','Petgedekakis','very nice'),
+(12,9,'abrown','Petgedekakis','very nice');
+  
+CREATE TABLE grades (
+id int(4) ,
+interview_grade_1  ENUM ('0','1','2','3','4'),
+report_grade_2  ENUM('0','1','2','3','4') ,
+bio_grade_3  ENUM('0','1','2'),
+PRIMARY KEY (id),
+CONSTRAINT GRAD_EVAL
+FOREIGN KEY (id) REFERENCES evaluation(evaluation_id)
+ON DELETE CASCADE ON UPDATE CASCADE
+  );
+  
+insert into grades(id,interview_grade_1,report_grade_2,bio_grade_3) values
+(1,1,2,1),
+(2,1,2,2),
+(3,2,4,2),
+(4,3,1,3),
+(5,4,5,1),
+(6,3,2,2),
+(7,2,1,3),
+(8,5,3,1),
+(9,3,4,1),
+(10,1,1,NULL),
+(11,3,4,1),
+(12,3,5,3);
+
+
+CREATE TABLE evaluation_result(
+EvId int(4),
+empl_username varchar(12), 
+job_id  int(4),
+grade int(4),
+comments varchar(255),
+PRIMARY KEY (EvId,empl_username),
+CONSTRAINT RES_EMPL
+FOREIGN KEY (empl_username) REFERENCES employee(username)
+ON DELETE CASCADE ON UPDATE CASCADE,
+CONSTRAINT RES_EVAL
+FOREIGN KEY (EvId) REFERENCES evaluation(evaluation_id)
+ON DELETE CASCADE ON UPDATE CASCADE,
+CONSTRAINT RES_JOB
+FOREIGN KEY (job_id) REFERENCES job(id)
+ON DELETE CASCADE ON UPDATE CASCADE
+  );  
+  
+insert into evaluation_result(EvId,empl_username,job_id,grade,comments) values
+(3,'cleogeo',1,6,'Cleomenis Georgiadis is very hardworking'),
+(5,'zazahir23',3,7,'Ahmet Mobasher-Hirs is very hardworking'),
+(8,'liagourma',8,5, 'Maria Liagkoumi is very hardworking'),
+(11,'abrown',1,5,'Andrew McBrown is very hardworking'),
+(12, 'abrown',9,8,'Andrew McBrown is very hardworking'); 
+
+CREATE TABLE admin(
+administrator varchar(12),
+PRIMARY KEY (administrator),
+CONSTRAINT ADM_USER
+FOREIGN KEY (administrator) REFERENCES user(username)
+ON DELETE CASCADE ON UPDATE CASCADE
+);
+insert into admin values ('adaham');
+
+
+CREATE TABLE report_evaluation(
+username_admin varchar(12),
+vathmos ENUM('1','2','3','4','5','6','7','8','9','10'),
+comments text,
+name varchar(25),
+surname varchar(35),
+PRIMARY KEY (username_admin),
+CONSTRAINT REP_EV_AD
+FOREIGN KEY (username_admin) REFERENCES admin(administrator)
+ON DELETE CASCADE ON UPDATE CASCADE  
+);
+insert into report_evaluation(username_admin,vathmos,name,surname) values
+('adaham',10,'Nikolaos', 'Katseris');
+
+  
+CREATE TABLE log (
+log_id int(4) NOT NULL AUTO_INCREMENT,
+username varchar(12) NOT NULL,
+date DATETIME,
+state ENUM ('success','failure'),
+type   ENUM ('insert','update','delete'),
+table_name varchar(30),
+PRIMARY KEY (log_id),
+CONSTRAINT LOG_US
+FOREIGN KEY (username) REFERENCES user(username)
+ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+
+show tables;
+
+use staffevaluation;
+
+DROP PROCEDURE IF EXISTS procedure1;
+DELIMITER $
+CREATE PROCEDURE procedure1(in Empl_Name varchar(12),in Empl_Surname varchar(12))
+BEGIN
+
+declare flag int;
+declare Requests int(4);
+
+
+declare EvResult_id INT(4);
+declare id_job INT(4);
+declare id_evaluation int(4);
+declare empl_res varchar(12);
+declare empl_username varchar(12);
+
+declare vathmos1 enum('0','1','2','3','4');
+declare vathmos2 enum('0','1','2','3','4');
+declare vathmos3 enum('0','1','2');
+
+declare Evaluation_Comments varchar(255);
+declare Man_Report varchar(255);
+
+declare Telikos_Grade int(4);
+declare Eval_name varchar(25);
+declare Eval_surname varchar(35);
+
+
+declare Position varchar(40);
+declare Edra varchar(45);
+declare Salary float(6,1);
+
+declare Message varchar(40);
+
+declare count1 int(4);
+
+declare a_user varchar(12);
+declare b_user varchar(12);
+
+/*στην οποία δίνεται το όνομα και επώνυμο υπαλλήλου και εμφανίζονται (α) όλες οι αιτήσεις του*/
+declare cursor1 cursor for 
+select user.name, user.surname,requestevaluation.job_id from user
+inner join employee on employee.username=user.username
+inner join requestevaluation on requestevaluation.empl_username=employee.username
+where user.name=Empl_Name and user.surname=Empl_Surname;
+
+/*(β) οι τελικές αξιολογήσεις του που έχουν ολοκληρωθεί*/
+declare cursor2 cursor for 
+select evaluation_result.EvId, evaluation.evaluation_id ,evaluation.evaluation_job,
+evaluation_result.empl_username,employee.username,grades.interview_grade_1, 
+grades.report_grade_2, grades.bio_grade_3,evaluation.manager_report,
+evaluation_result.comments from evaluation
+left join evaluation_result on evaluation_result.EvId=evaluation.evaluation_id
+left join grades on grades.id=evaluation.evaluation_id
+left join employee on evaluation.empl_username=employee.username
+left join user on employee.username=user.username
+where user.name=Empl_Name and user.surname=Empl_Surname;
+
+/*(γ) το όνομα και επώνυμο του αντίστοιχου αξιολογητή.*/
+declare cursor3 cursor for
+select u1.name,u1.surname, u2.name, u2.surname, job.position,job.edra,job.salary,job.id, evaluation_result.empl_username,employee.username from user as u1
+inner join employee on u1.username=employee.username
+inner join requestevaluation on employee.username=requestevaluation.empl_username
+inner join job on requestevaluation.job_id=job.id
+inner join evaluator on job.evaluator=evaluator.username
+inner join user as u2 on u2.username=evaluator.username
+inner join evaluation_result on evaluation_result.job_id=job.id
+inner join evaluation on evaluation_result.EvId=evaluation.evaluation_id
+where u1.name=Empl_Name and u1.surname=Empl_Surname;
+
+declare continue handler for not found set flag=1;
+
+set flag=0;
+open cursor1;
+repeat
+fetch cursor1 into Empl_Name, Empl_Surname, Requests;
+if(flag=0) then
+          if (Requests is not null) then
+          select  Empl_Name, Empl_Surname, Requests;
+          
+          
+end if ;
+          
+end if;
+
+until(flag=1) 
+end repeat;
+close cursor1;
+
+
+set flag=0;
+OPEN cursor2;
+repeat
+FETCH cursor2 into EvResult_id, id_evaluation, id_job,empl_res,empl_username,
+                  vathmos1, vathmos2, vathmos3, Man_Report, Evaluation_Comments;
+if(flag=0) then
+    if(empl_res=empl_username && EvResult_id=id_evaluation) then
+    set Message='COMPLETED';
+    select Message ,EvResult_id, id_evaluation, id_job,empl_username,vathmos1, vathmos2, vathmos3,Man_Report, Evaluation_Comments,
+    sum((CAST(CAST(vathmos1 AS CHAR) AS UNSIGNED INTEGER)
+    +CAST(CAST(vathmos2 AS CHAR) AS UNSIGNED INTEGER)
+    +CAST(CAST(vathmos3 AS CHAR) AS UNSIGNED INTEGER))) as Telikos_Grade;
+    elseif (EvResult_id is null ) THEN
+    set Message ='Evaluation in progress ...';
+    select Message,EvResult_id,id_evaluation, id_job,empl_username, vathmos1, vathmos2, vathmos3,Man_Report, Evaluation_Comments;
+    end if;
+end if;
+until(flag=1)
+end repeat;
+close cursor2;
+
+set flag=0;
+OPEN cursor3;
+repeat
+FETCH cursor3 into Empl_Name, Empl_Surname, Eval_name, Eval_surname, Position,Edra,Salary,id_job,a_user,b_user;
+if(flag=0) then
+      if(a_user=b_user) then
+      select Empl_Name, Empl_Surname, Eval_name, Eval_surname,Position,Edra,Salary,id_job;
+      end if;
+end if;
+until(flag=1)
+end repeat;
+close cursor3;
+
+
+/* periptosi na mhn yparxoun requests gia auton ton employee ,kwdikas na emfanizei minima  */
+select count(requestevaluation.job_id)from user
+inner join employee on employee.username=user.username
+inner join requestevaluation on requestevaluation.empl_username=employee.username
+where user.name=Empl_Name and user.surname=Empl_Surname into count1;
+if(count1=0)then
+          select 'There are no applications';
+          end if;
+ 
+end$
+delimiter ;
+
+
+call procedure1( 'Cleomenis', 'Georgiadis');
+call procedure1('Freddy', 'Lionar');
+call procedure1('Manolis', 'Nikopoloulos');
+/* kwdikas gia tin periptwsi na mhn yparxoun katholou aithseiw apo auton ton employee
+delete from requestevaluation where empl_username='lionarF';
+delete from evaluation where empl_username='lionarF';
+call procedure1('Freddy', 'Lionar');*/
+
+
+DROP PROCEDURE IF EXISTS procedure2;
+DELIMITER $
+CREATE PROCEDURE procedure2(in thesi int(4),in Evaluator varchar(12))
+BEGIN
+
+declare flag int;
+declare vathmos_1 enum('0','1','2','3','4');
+declare vathmos_2 enum('0','1','2','3','4');
+declare vathmos_3 enum('0','1','2');
+declare Telikos_for_storage int(4);
+declare Evaluation int(4);
+declare Employee varchar(12);
+declare EvResult_id int(4);
+
+declare cursor2 CURSOR FOR
+select evaluation.evaluation_id,evaluation.evaluation_job,evaluation.empl_username,grades.interview_grade_1,
+grades.report_grade_2,grades.bio_grade_3,evaluation_result.EvId from evaluation
+left join grades on grades.id =evaluation.evaluation_id
+left join evaluation_result on evaluation_result.EvId= evaluation.evaluation_id
+left join job on job.id=evaluation.evaluation_job
+left join employee on employee.username=evaluation.empl_username
+where grades.interview_grade_1 is not null
+and  grades.report_grade_2 is not null 
+and  grades.bio_grade_3 is not null 
+and  job.id=thesi and job.evaluator=Evaluator;
+declare continue handler for not found set flag=1;
+set flag=0;
+open cursor2;
+repeat
+fetch cursor2 into  Evaluation ,thesi,Employee,vathmos_1,vathmos_2,vathmos_3,EvResult_id;
+
+if (flag=0) then
+          if(EvResult_id is null) then
+		  select sum(cast(cast(vathmos_1 AS char)  AS UNSIGNED INTEGER)
+          +CAST(CAST(vathmos_2 AS CHAR) AS UNSIGNED INTEGER)
+          +CAST(CAST(vathmos_3 AS CHAR) AS UNSIGNED INTEGER)) into Telikos_for_storage;
+          select Evaluation ,thesi,Employee,vathmos_1,vathmos_2,vathmos_3,EvResult_id,Telikos_for_storage;
+          insert into evaluation_result (EvId,empl_username,job_id,grade )  values (Evaluation,Employee,thesi,Telikos_for_storage);
+          else
+          select 'Final result is exists ';
+          end if;
+end if;
+until(flag=1)
+end repeat;
+close cursor2;
+end$
+delimiter ;
+
+
+/*example 1  einai oles olokliromenes-Yparxei hdh telikos vathmos */
+call procedure2(1,'n_tri');
+/*example 2 mia einai olokliromeni kai h alli prpei na ginei calculate o telikos vathmos */
+call procedure2(3,'n_tri');
+/* example me null ena toulaxiston vathmo,  an exei ektelestei prwta 
+to procedure 1 to provlima tha exei diorthothei kai tha ektelestei kanonika to 
+procedure 2 me auto san eisodo alliws tipota gia auto */
+call procedure2(8,'bettyg');
+
+
+select * from evaluation_result;
+
+DROP PROCEDURE IF EXISTS procedure3;
+DELIMITER $
+CREATE PROCEDURE procedure3(in JOB int(4))
+BEGIN
+declare flag int;
+declare EvResult_id int(4);
+declare Evaluation int(4);
+declare Employee varchar(12);
+declare EmployeeRequest varchar(12);
+declare Message1 varchar(222);
+declare Message2 varchar(222);
+declare Message3 varchar(222);
+
+
+declare count1 int;
+declare count2 int;
+declare count3 int;
+declare count4 int;
+declare value1 int;
+declare value2 int;
+declare value3 int;
+
+declare cursor3 cursor for
+select job.id ,evaluation_result.EvId,evaluation.evaluation_id,evaluation.empl_username,
+count(evaluation.evaluation_job),count(evaluation_result.job_id),count(job.id),count(requestevaluation.job_id) from job
+left join requestevaluation on requestevaluation.job_id=job.id
+left join evaluation on evaluation.evaluation_job=job.id
+left join evaluation_result on evaluation_result.EvId=evaluation.evaluation_id
+where job.id=JOB group by evaluation.evaluation_id order by evaluation.empl_username desc;
+declare continue handler for not found set flag=1;
+
+set flag=0;
+open cursor3;
+set value1=0;
+set value2=0;
+set value3=0;
+repeat
+fetch cursor3 into JOB ,EvResult_id , Evaluation,Employee,count1,count2,count3,count4;
+/*count1=evaluation.evaluation_job  ,count2=evaluation_result.job_id ,count3=job.id, count4=requestevaluation.job_id*/
+if (flag=0)  then 
+        
+		if(count1=count2 && count2=count4 && count1<>0 && count2<>0 &&count4<>0 ) then
+        set Message1='COMPLETED';
+        select Message1, JOB, EvResult_id, Evaluation, Employee;
+        /* ousiastika krataw ton arithmo twn requests gia to job sto value1*/
+        set value1=value1+1;
+
+        elseif(count1>count2 ||count4>count1) then
+        set Message2='NOT COMPLETED';
+        select Message2,'Evaluation is on hold...', JOB, EvResult_id, Evaluation, Employee;
+        set value3=1;
+        
+        
+        elseif (count1=0 && count2=0 && count4=0 && count3<>0) then
+        set Message3='THERE ARE NOT REQUESTS';
+        select Message3;
+        set value3=2;
+
+        end if;
+end if;
+/* metraei poses fores ginetai o kwdikas tou repeat*/
+set value2=value2+1;
+until(flag=1)
+
+end repeat;
+if(value1+1=value2) THEN
+set Message3='ALL EVALUATIONS ARE COMPLETED';
+
+select Message3;
+
+elseif(value3=1) THEN
+set Message3='SOME EVALUATIONS ARE NOT COMPLETED';
+select Message3;
+
+elseif (value3=2) THEN
+set Message3='THERE IS NO CANDIDATES FOR THIS JOB';
+select Message3;
+
+end if;
+close cursor3;
+end$
+delimiter ;
+/* example for :ALL EVALUATIONS ARE COMPLETED */
+call procedure3(1);
+/* example for :SOME EVALUATIONS ARE NOT COMPLETED */
+call procedure3(8);
+/* example for :THERE IS NO CANDIDATES FOR THIS JOB*/
+call procedure3(6);
+
+use staffevaluation;
+
+SET SQL_SAFE_UPDATES = 0;
+
+DROP TRIGGER IF EXISTS insert_job;
+DELIMITER $
+CREATE TRIGGER insert_job BEFORE INSERT ON job FOR EACH ROW
+begin
+declare katastasi ENUM ('success','failure');
+set katastasi = 'success';
+/*katagrafi sindesis*/
+insert into log (username, date, state ,type,table_name) values 
+(NEW.evaluator, now(), katastasi,'insert','job');
+end $
+DELIMITER ; 
+select * from job;
+insert into  job (start_date,salary,position,edra,evaluator,announce_date ,submission_date) values 
+('2019-07-05', 1910, 'Software developer', 'Patra, Greece', 'papad', '2018-07-11', '2018-12-21');
+
+DROP TRIGGER IF EXISTS update_job;
+DELIMITER $
+CREATE TRIGGER update_job BEFORE UPDATE ON job FOR EACH ROW
+BEGIN
+declare katastasi ENUM ('success','failure');
+
+if (exists(select job.evaluator,user.username from user 
+inner join evaluator on evaluator.username=user.username
+inner join job on job.evaluator=evaluator.username 
+where OLD.id<>NEW.id or OLD.evaluator<>NEW.evaluator))
+then
+set katastasi='failure';
+set NEW.id=OLD.id;
+set NEW.evaluator=OLD.evaluator;
+else
+set katastasi='success';
+end if;
+
+/*katagrafi sindesis*/
+insert into log (username, date, state ,type,table_name) values 
+(NEW.evaluator, now(), katastasi,'update','job');
+end$
+
+DELIMITER ; 
+update job set  job.salary=2867 ,job.position='Software developer_1'  where job.position='Software developer';
+update job set  job.salary=2555 ,job.position='Software developer_2', job.evaluator='lalalala' where job.position='Software developer_1';
+select * from job;
+
+DROP TRIGGER IF EXISTS delete_job;
+DELIMITER $
+CREATE TRIGGER delete_job BEFORE DELETE ON job FOR EACH ROW
+BEGIN
+declare katastasi ENUM ('success','failure');
+set katastasi = 'success';
+/*katagrafi sindesis*/
+insert into log (username, date, state ,type,table_name) values 
+(OLD.evaluator, now(), katastasi,'delete','job');
+end$
+DELIMITER ; 
+select * from job;
+delete from job where id=4;
+
+DROP TRIGGER IF EXISTS insert_employee;
+DELIMITER $
+CREATE TRIGGER insert_employee BEFORE INSERT ON employee FOR EACH ROW
+BEGIN
+declare katastasi ENUM ('success','failure');
+set katastasi = 'success';
+
+/*katagrafi sindesis*/
+insert into log (username, date, state ,type,table_name) 
+select manager.username , now(), katastasi,'insert','employee'
+from user 
+inner join manager on manager.username = user.username
+where manager.firm = NEW.firm;
+END$
+DELIMITER ;
+select * from employee;
+/*den mporei na iparxei sto employee kai oxi sto user logo tou foreign key*/
+delete from employee where username ='liagourma';
+insert into employee(username,exp_years,firm) values ('liagourma',5,'561234561');
+
+
+DROP TRIGGER IF EXISTS update_employee;
+DELIMITER $
+CREATE TRIGGER update_employee BEFORE UPDATE ON employee FOR EACH ROW
+BEGIN
+declare katastasi ENUM ('success','failure');
+
+if (exists (select employee.username,employee.firm from employee
+where  OLD.sistatikes=NEW.sistatikes and OLD.certificates =NEW.certificates 
+and OLD.awards=NEW.awards))
+then
+set katastasi='failure';
+/*γίνεται η ενημέρωση αλλά θα διατηρεί την προηγούμενη τιμή στα πεδία αυτά*/
+set NEW.username=OLD.username;
+set NEW.bio=OLD.bio;
+set NEW.firm=OLD.firm;
+set NEW.exp_years=OLD.exp_years;
+else
+/*γίνεται η ενημέρωση αλλά θα διατηρεί την προηγούμενη τιμή στα πεδία αυτά*/
+set NEW.username=OLD.username;
+set NEW.bio=OLD.bio;
+set NEW.firm=OLD.firm;
+set NEW.exp_years=OLD.exp_years;
+set katastasi='success';
+end if;
+
+/*katagrafi sindesis*/
+insert into log (username, date, state ,type,table_name) 
+select manager.username , now(), katastasi,'update','employee'
+from user 
+inner join manager on manager.username = user.username
+where manager.firm = NEW.firm;
+END$
+DELIMITER ;
+
+select * from employee;
+update employee set awards='Most Improved Achiever of the Month' where username='zazahir23';
+
+DROP TRIGGER IF EXISTS delete_employee;
+DELIMITER $
+CREATE TRIGGER delete_employee BEFORE DELETE ON employee FOR EACH ROW
+BEGIN
+declare katastasi ENUM ('success','failure');
+set katastasi = 'success';
+
+/*katagrafi sindesis*/
+insert into log (username, date, state ,type,table_name) 
+select manager.username , now(), katastasi,'delete','employee'
+from user 
+inner join manager on manager.username = user.username
+where manager.firm = OLD.firm;
+END$
+DELIMITER ;
+
+select * from employee;
+delete from employee  where username= 'liagourma';
+
+DROP TRIGGER IF EXISTS insert_requestevaluation;
+DELIMITER $
+CREATE TRIGGER insert_requestevaluation BEFORE INSERT ON requestevaluation FOR EACH ROW
+BEGIN
+declare katastasi ENUM ('success','failure');
+set katastasi = 'success';
+
+/*katagrafi sindesis*/
+insert into log (username, date, state, type, table_name) values
+(NEW.empl_username , now() , katastasi, 'insert','requestevaluation');
+END$
+DELIMITER ;
+
+
+select * from requestevaluation;
+/* example gia update*/
+insert into requestevaluation   values ('cleogeo', 5);
+
+/*example gia delete*/
+insert into  requestevaluation values  ('abrown', 2);
+
+DROP TRIGGER IF EXISTS update_requestevaluation;
+DELIMITER $
+CREATE TRIGGER update_requestevaluation BEFORE UPDATE ON requestevaluation FOR EACH ROW
+BEGIN
+declare katastasi ENUM ('success','failure');
+
+if (exists(select empl_username ,job_id from requestevaluation
+where OLD.empl_username=NEW.empl_username
+and OLD.job_id=NEW.job_id)) 
+then
+set katastasi='failure';
+else
+set katastasi='success';
+end if;
+
+/*katagrafi sindesis*/
+insert into log (username, date, state, type, table_name) values
+(NEW.empl_username , now(), katastasi, 'update','requestsevaluation');
+END$
+DELIMITER ;
+
+select * from requestevaluation;
+update requestevaluation set job_id=10 where empl_username= 'cleogeo'and job_id=5;
+
+DROP TRIGGER IF EXISTS delete_requestevaluation;
+DELIMITER $
+CREATE TRIGGER delete_requestevaluation BEFORE DELETE ON requestevaluation FOR EACH ROW
+BEGIN
+declare katastasi ENUM ('success','failure');
+set katastasi = 'success';
+
+/*katagrafi sindesis*/
+insert into log (username, date, state, type, table_name) values
+(OLD.empl_username , now(), katastasi, 'delete','requestsevaluation');
+END$
+DELIMITER ;
+
+select * from requestevaluation;
+delete from requestevaluation where empl_username= 'abrown'and job_id=2;
+
+
+
+
+DROP TRIGGER IF EXISTS update_company;
+DELIMITER $
+CREATE TRIGGER update_company BEFORE UPDATE ON company FOR EACH ROW
+BEGIN
+declare katastasi ENUM ('success','failure');
+
+if ( exists (select company.AFM , company.DOY , company.name from company 
+where OLD.AFM=NEW.AFM and OLD.DOY=NEW.DOY and OLD.name=NEW.name))then
+set katastasi = 'success';
+else 
+set katastasi ='failure';
+set   NEW.AFM=OLD.AFM;
+set   NEW.DOY=OLD.DOY;
+set   NEW.name=OLD.name;
+end if;
+
+/*katagrafi sindesis*/
+insert into log (username, date, state ,type,table_name) 
+select manager.username , now(), katastasi,'update','company'
+from user 
+inner join manager on manager.username = user.username
+where manager.firm = NEW.AFM;
+END$
+DELIMITER ;
+
+select * from company ;
+
+update company set DOY='K Patras' where AFM='023453344';
+update company set DOY='G Patras',street='Gounari' where AFM='123432211';
+update company set name='DELICIUS' where AFM='023453344';
+update company set street='Eglikados',num=45 where AFM=023451232;
+update company set AFM='88888561' where AFM='561234561';
+update company set AFM='77788561',street='Brick Lane',num=66 where AFM='561234561';
+
+
+
+
+DROP TRIGGER IF EXISTS update_user;
+DELIMITER $
+CREATE TRIGGER update_user BEFORE UPDATE ON user FOR EACH ROW
+BEGIN
+declare katastasi ENUM ('success','failure');
+
+if(exists(select user.username from user
+    inner join manager on manager.username=user.username
+    where OLD.username<>NEW.username and user.username=OLD.username ))then
+    set katastasi ='failure';
+    set NEW.username=OLD.username;
+
+else if (exists(select user.username from user
+    inner join employee on employee.username=user.username
+    where OLD.username<>NEW.username and user.username=OLD.username))then
+    set katastasi ='failure';
+    set NEW.username=OLD.username;
+
+else if (exists(select user.username from user
+  inner join evaluator on evaluator.username=user.username
+    where OLD.username<>NEW.username and user.username=OLD.username))then
+    set katastasi ='failure';
+    set NEW.username=OLD.username;
+else 
+set katastasi = 'success';
+
+end if;
+end if;
+end if;
+
+/*katagrafi sindesis*/
+insert into log (username, date, state ,type,table_name) values 
+(OLD.username, now(), katastasi,'update','user');
+
+END$
+DELIMITER ;
+/* manager*/
+update user set username='Kamp' where username='Kamperis';
+update user set username='Kampe',name='Nikos' where username='Kamperis';
+/*evaluator*/
+update user set username='maik' where username='msmith' ;
+update user set username='miltsotor',name='Miltos',surname= 'Sotirakopoulos' where username='msmith' ;
+/*employee*/
+update user set username='zalg' where username='zazahir23' ;
+update user set username='zalgiris',name='Zalgos',email='zlagos@gmail.com' where username='zazahir23' ;
+/*administrator*/
+update user set username='Boss' where username='adaham' ;
+update user set username='Bossad',name='jacob',email='jacob@gmail.com' where username='Boss' ;
+
+
+select * from log ;
+select * from user;
